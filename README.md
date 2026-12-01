@@ -34,6 +34,7 @@ StockAnalysis/
 ├── pipeline.py        # runs the three steps, logging
 ├── dashboard.py       # Streamlit app
 ├── streamlit_app.py   # entry point for the deployed app
+├── app.py             # ASGI wrapper used by Vercel
 ├── sql/schema.sql     # table definitions
 ├── tests/             # pytest tests
 ├── data/raw/          # raw CSV files (data/stocks.db is created here too)
@@ -191,6 +192,21 @@ Check `logs/pipeline.log` to see what each run did.
 then shows the dashboard. The host's disk is temporary, so after a restart the
 SQLite database is rebuilt with one year of data. To keep history permanently,
 add a hosted PostgreSQL `DATABASE_URL` in the app's **Secrets** settings.
+
+### Vercel
+
+`app.py` exposes the dashboard as an ASGI app, which Vercel's Python runtime can
+serve. At [vercel.com/new](https://vercel.com/new), import the GitHub repository,
+keep the default build settings and deploy. Fluid compute must be enabled (the
+default for new projects) because Streamlit needs WebSockets.
+
+Vercel is not designed around Streamlit, so expect these limits:
+
+- A connection closes when the function reaches its maximum duration (300 seconds
+  on the Hobby plan). The page then reconnects and may reset your selections.
+- The first visit to a new instance is slow, because it starts up and backfills
+  the data again.
+- The database lives in temporary storage unless `DATABASE_URL` is set.
 
 ## Using PostgreSQL
 

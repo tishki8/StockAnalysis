@@ -5,6 +5,7 @@ lives here, so no other module needs a hardcoded path or magic number.
 """
 
 import os
+import tempfile
 from datetime import time
 from pathlib import Path
 
@@ -12,9 +13,13 @@ from pathlib import Path
 # Built from this file's location, so the pipeline works from any working
 # directory (important when cron or Task Scheduler starts it).
 BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
+# Vercel sets the VERCEL variable. Its project folder is read-only, so generated
+# files go to the temporary folder there.
+IS_VERCEL = bool(os.getenv("VERCEL"))
+OUTPUT_DIR = Path(tempfile.gettempdir()) / "stock-etl" if IS_VERCEL else BASE_DIR
+DATA_DIR = OUTPUT_DIR / "data"
 RAW_DATA_DIR = DATA_DIR / "raw"
-LOG_DIR = BASE_DIR / "logs"
+LOG_DIR = OUTPUT_DIR / "logs"
 LOG_FILE = LOG_DIR / "pipeline.log"
 SCHEMA_PATH = BASE_DIR / "sql" / "schema.sql"
 

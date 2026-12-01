@@ -21,6 +21,9 @@ logger = logging.getLogger(__name__)
 # By default yfinance swallows errors and returns an empty table. Turning that
 # off lets us see failures, so we can retry them.
 yf.config.debug.hide_exceptions = False
+if config.IS_VERCEL:
+    # yfinance caches to the home folder, which is not writable on Vercel.
+    yf.set_tz_cache_location(str(config.DATA_DIR / "yfinance_cache"))
 
 RAW_COLUMNS = ["Date", "Ticker", "Open", "High", "Low", "Close", "Volume"]
 
