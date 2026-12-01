@@ -1,0 +1,12 @@
+yfinance>=0.2.50
+pandas>=2.2
+numpy>=1.26
+SQLAlchemy>=2.0
+streamlit>=1.36
+altair>=5.0
+# Timezone database, needed by Python's zoneinfo on Windows
+tzdata
+# Only used when DATABASE_URL points to PostgreSQL
+psycopg2-binary>=2.9
+# Testing
+pytest>=8.0

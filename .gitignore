@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Generated data and logs (folders are kept via .gitkeep)
+data/*.db
+data/raw/*
+!data/raw/.gitkeep
+logs/*
+!logs/.gitkeep
