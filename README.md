@@ -1,4 +1,4 @@
-# NIFTY 50 Stock ETL Pipeline
+# StockAnalysis: NIFTY 50 Stock ETL Pipeline
 
 An automated pipeline that downloads daily stock prices for 10 NIFTY 50
 companies, cleans them, adds technical metrics, stores them in a database and
@@ -26,7 +26,7 @@ flowchart LR
 ## Project structure
 
 ```
-stock-etl-pipeline/
+StockAnalysis/
 ├── config.py          # tickers, database URL, paths, settings
 ├── extract.py         # download data, retry, save raw CSV
 ├── transform.py       # clean, data quality checks, metrics
@@ -46,7 +46,14 @@ stock-etl-pipeline/
 
 ## Setup
 
-Requires Python 3.10 or newer. Run these from the project folder.
+Requires Python 3.10 or newer and Git. Download the project:
+
+```bash
+git clone https://github.com/tishki8/StockAnalysis.git
+cd StockAnalysis
+```
+
+Then run these from the project folder.
 
 **Windows (PowerShell)**
 
@@ -137,7 +144,7 @@ computer must be on (or wake up later) for the job to run.
 Run `crontab -e` and add (replace the path):
 
 ```cron
-0 18 * * 1-5 cd /path/to/stock-etl-pipeline && .venv/bin/python pipeline.py >> logs/cron.log 2>&1
+0 18 * * 1-5 cd /path/to/StockAnalysis && .venv/bin/python pipeline.py >> logs/cron.log 2>&1
 ```
 
 The five fields are minute, hour, day of month, month and day of week
