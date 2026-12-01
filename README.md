@@ -33,6 +33,7 @@ stock-etl-pipeline/
 ├── load.py            # schema setup, upserts, read queries
 ├── pipeline.py        # runs the three steps, logging
 ├── dashboard.py       # Streamlit app
+├── streamlit_app.py   # entry point for the deployed app
 ├── sql/schema.sql     # table definitions
 ├── tests/             # pytest tests
 ├── data/raw/          # raw CSV files (data/stocks.db is created here too)
@@ -168,6 +169,21 @@ program**, set *Program* to the full path of `.venv\Scripts\python.exe`,
 *Arguments* to `pipeline.py` and *Start in* to the project folder.
 
 Check `logs/pipeline.log` to see what each run did.
+
+## Deploying the dashboard
+
+[Streamlit Community Cloud](https://share.streamlit.io) hosts the app for free:
+
+1. Push this project to a GitHub repository.
+2. Sign in at share.streamlit.io with GitHub and choose **Create app**.
+3. Select the repository and the `main` branch, and set **Main file path** to
+   `streamlit_app.py`.
+4. Deploy. The first visit takes a little longer while data is backfilled.
+
+`streamlit_app.py` runs the pipeline at most once an hour when someone visits,
+then shows the dashboard. The host's disk is temporary, so after a restart the
+SQLite database is rebuilt with one year of data. To keep history permanently,
+add a hosted PostgreSQL `DATABASE_URL` in the app's **Secrets** settings.
 
 ## Using PostgreSQL
 
